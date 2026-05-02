@@ -2,7 +2,6 @@
 
 A backend service for a grocery booking system with two roles — **Admin** and **User** — built with **Node.js, TypeScript, Express, Prisma, and PostgreSQL**, fully containerised with Docker.
 
-The centrepiece of the design is a **transactional, race-safe multi-item booking flow**: a single API call books any number of grocery items in one atomic operation that either succeeds entirely or rolls back without partially decrementing stock.
 
 ---
 
