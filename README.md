@@ -407,21 +407,7 @@ curl -s http://localhost:3000/api/v1/orders \
 
 ---
 
-## Trade-offs and what I would do next
 
-A few decisions made for the scope/timeframe of this assignment that I would revisit for production:
-
-- **Automated tests.** The booking flow is the highest-value place to add integration tests — happy path, out-of-stock, inactive item, duplicate line, and concurrent contention (two parallel bookings of the last unit). I'd use Jest + supertest against a Postgres test container.
-- **Rate limiting.** `/auth/login` and `/auth/register` should be rate-limited per IP to slow brute force attempts. `express-rate-limit` + Redis is the usual play.
-- **Refresh tokens.** Short-lived access tokens (~15 min) + long-lived refresh tokens stored as httpOnly cookies, with revocation on logout / password change.
-- **Structured logging.** Replace morgan with pino for JSON logs and a request-id correlation field.
-- **OpenAPI spec.** Generate one from the Zod schemas (`@asteasolutions/zod-to-openapi`) and serve Swagger UI at `/docs`.
-- **Order cancellation.** `OrderStatus.CANCELLED` exists in the schema but the endpoint isn't built — cancelling would atomically refund stock in a transaction symmetric to booking.
-- **Idempotency keys** on `POST /orders` so a retried network call doesn't book twice.
-- **Pagination cursor** instead of `page/pageSize` — offset pagination scans skipped rows and degrades on large tables.
-- **CI** running `typecheck`, `prisma validate`, `docker build`, and the test suite on every PR.
-
----
 
 ## Scripts reference
 
